@@ -6,7 +6,7 @@
 - **GitHub Deposu:** `https://github.com/Emresatil/eduvr-quest`
 - **Grup Üyeleri ve Görev Dağılımı:**
   1. **Emre Satıl** (`Emresatil`) — Veritabanı tasarımı (PostgreSQL + Prisma), Kimlik doğrulama ve rol yönetimi (Auth.js), Sunucu tarafı oyunlaştırma motoru (XP, seviye, rozet, seri, görev), Unity VR API (`Route Handler`), Yönetici Paneli ve canlı dağıtım.
-  2. **Hakan Üzer** (`hakanuzer`) — Responsive arayüz (Tailwind CSS), Açık/Koyu tema (Dark Mode), Modül kataloğu ve web pratik arayüzü, Oyuncu profili ve ilerleme çubukları, Liderlik tablosu, Anlık bildirimler (Toast) ve proje dokümantasyonu (`README.md`, ER diyagramı, ekran görüntüleri).
+  2. **Hakan Üzer** (`Hakan460`) — Responsive arayüz (Tailwind CSS), Açık/Koyu tema (Dark Mode), Modül kataloğu ve web pratik arayüzü, Oyuncu profili ve ilerleme çubukları, Liderlik tablosu, Anlık bildirimler (Toast) ve proje dokümantasyonu (`README.md`, ER diyagramı, ekran görüntüleri).
 
 ---
 

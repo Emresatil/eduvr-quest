@@ -96,9 +96,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     label: "Fen & Laboratuvar",
     shortLabel: "Fen & Lab",
     description:
-      "3B astronomi, güvenli kimya deneyleri ve biyoloji incelemeleri.",
-    k12Example: "Güneş Sistemi ve Gezegen Yörüngeleri",
-    higherEdExample: "Sanal Titrasyon ve Asit-Baz Laboratuvarı",
+      "3B astronomi, optik, moleküler hâl değişimi, mikroskobik canlılar ve ekosistem simülasyonları.",
+    k12Example: "Göksel Kum Havuzu: Evreler ve Yörüngeler",
+    higherEdExample: "Moleküler Hâl Değişimi ve Isı-Sıcaklık Labı",
     accentClass: "from-emerald-500 to-teal-500",
   },
   {
@@ -106,9 +106,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     label: "Matematik & Geometri",
     shortLabel: "Matematik",
     description:
-      "Uzamsal geometri, kesir/oran modelleme ve 3B fonksiyon görselleştirme.",
-    k12Example: "3B Geometrik Cisimler ve Hacim Keşfi",
-    higherEdExample: "Çok Değişkenli Yüzeyler ve Vektör Uzayları",
+      "Uzamsal geometri, ondalık gösterim inşası, kesir terazisi, üslü nicelikler ve veri analizi.",
+    k12Example: "Hassas Mühendislik - Ondalık Gösterim İnşası",
+    higherEdExample: "İşlem Önceliği Kulesi ve Veri Dedektifi",
     accentClass: "from-indigo-500 to-blue-500",
   },
   {
@@ -116,9 +116,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     label: "Dil & İletişim",
     shortLabel: "Dil",
     description:
-      "Senaryo tabanlı İngilizce diyaloglar, sunum pratiği ve metin analizi.",
-    k12Example: "VR Müze Turu ve Günlük İngilizce Diyalog",
-    higherEdExample: "Akademik Sunum ve Teknik Mülakat Simülasyonu",
+      "3D interaktif tiyatro sahnesinde deyimler/mecaz ve şehir maketinde yön bulma simülasyonları.",
+    k12Example: "Deyimler ve Mecaz Sahnesi (Türkçe)",
+    higherEdExample: "Yön Bulma Kuryesi (İngilizce)",
     accentClass: "from-amber-500 to-orange-500",
   },
   {
@@ -126,9 +126,9 @@ export const CATEGORIES: readonly CategoryDefinition[] = [
     label: "Mühendislik & Teknoloji",
     shortLabel: "Mühendislik",
     description:
-      "Devre kurulumu, algoritma mantığı ve sistem mimarisi simülasyonları.",
-    k12Example: "Temel Elektrik Devresi ve Sensör Mantığı",
-    higherEdExample: "Mikrodenetleyici Devre Tasarımı ve Hata Ayıklama",
+      "Sanal devre masası, iletkenlik testi, dinamometre atölyesi ve akışkanlar mekaniği simülasyonları.",
+    k12Example: "Sanal Devre Masası ve Parlaklık Laboratuvarı",
+    higherEdExample: "Akışkanlar Sürtünmesi, Limit Hız ve Mikro-Elektron Testi",
     accentClass: "from-purple-500 to-fuchsia-500",
   },
 ] as const;
