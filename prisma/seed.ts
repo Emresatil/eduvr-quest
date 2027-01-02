@@ -7,9 +7,11 @@ import {
   PrismaClient,
   Role,
   SessionSource,
+  ShopItemCategory,
 } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { BADGE_DEFINITIONS, XP_RULES } from "../lib/gamification-config";
+import { SHOP_CATALOG } from "../lib/shop-config";
 
 const prisma = new PrismaClient();
 
@@ -1645,8 +1647,96 @@ async function main() {
     });
   }
 
+  // 6. Sanal Mağaza Ürünleri (Avatar Çerçeveleri, Ünvanlar & Seri Koruma Kalkanı)
+  const seededShopItems = [];
+  for (const item of SHOP_CATALOG) {
+    const saved = await prisma.shopItem.upsert({
+      where: { code: item.code },
+      update: {
+        name: item.name,
+        description: item.description,
+        category: item.category as ShopItemCategory,
+        priceCoins: item.priceCoins,
+        rarity: item.rarity,
+        previewValue: item.previewValue,
+        isActive: true,
+      },
+      create: {
+        code: item.code,
+        name: item.name,
+        description: item.description,
+        category: item.category as ShopItemCategory,
+        priceCoins: item.priceCoins,
+        rarity: item.rarity,
+        previewValue: item.previewValue,
+      },
+    });
+    seededShopItems.push(saved);
+  }
+
+  // Demo öğrencilere başlangıç Quest Altını, Seri Kalkanı ve örnek kuşanılmış ödüller tanımla
+  if (demoStudent.coins < 200) {
+    await prisma.user.update({
+      where: { id: demoStudent.id },
+      data: {
+        coins: 260,
+        streakFreezes: Math.max(demoStudent.streakFreezes, 1),
+      },
+    });
+  }
+
+  const shopByCode = new Map(seededShopItems.map((i) => [i.code, i]));
+  const mertPeer = createdPeers.find((p) => p.email === "mert@eduvrquest.dev");
+  const ardaPeer = createdPeers.find((p) => p.email === "arda@eduvrquest.dev");
+
+  if (mertPeer) {
+    const cyberFrame = shopByCode.get("FRAME_CYBER_NEON");
+    const quantumTitle = shopByCode.get("TITLE_QUANTUM_EXPLORER");
+    if (cyberFrame && quantumTitle) {
+      await prisma.userShopItem.createMany({
+        data: [
+          { userId: mertPeer.id, itemId: cyberFrame.id },
+          { userId: mertPeer.id, itemId: quantumTitle.id },
+        ],
+        skipDuplicates: true,
+      });
+      await prisma.user.update({
+        where: { id: mertPeer.id },
+        data: {
+          coins: Math.max(mertPeer.coins, 190),
+          streakFreezes: Math.max(mertPeer.streakFreezes, 1),
+          equippedFrame: mertPeer.equippedFrame ?? cyberFrame.code,
+          equippedTitle: mertPeer.equippedTitle ?? quantumTitle.code,
+        },
+      });
+    }
+  }
+
+  if (ardaPeer) {
+    const galaxyFrame = shopByCode.get("FRAME_GALAXY_PRISM");
+    const legendTitle = shopByCode.get("TITLE_LAB_LEGEND");
+    if (galaxyFrame && legendTitle) {
+      await prisma.userShopItem.createMany({
+        data: [
+          { userId: ardaPeer.id, itemId: galaxyFrame.id },
+          { userId: ardaPeer.id, itemId: legendTitle.id },
+        ],
+        skipDuplicates: true,
+      });
+      await prisma.user.update({
+        where: { id: ardaPeer.id },
+        data: {
+          coins: Math.max(ardaPeer.coins, 420),
+          streakFreezes: Math.max(ardaPeer.streakFreezes, 2),
+          equippedFrame: ardaPeer.equippedFrame ?? galaxyFrame.code,
+          equippedTitle: ardaPeer.equippedTitle ?? legendTitle.code,
+        },
+      });
+    }
+  }
+
   console.log(
-    `Seed tamamlandı -> Admin: ${admin.email}, Öğretmen: ${teacher.email}, Demo Öğrenci: ${demoStudent.email}, Modüller: ${seededModules.length}, Rozetler: ${seededBadges.length}`
+    `Seed tamamlandı -> Admin: ${admin.email}, Öğretmen: ${teacher.email}, Demo Öğrenci: ${demoStudent.email}, Modüller: ${seededModules.length}, Rozetler: ${seededBadges.length}, Mağaza: ${seededShopItems.length}`
   );
 }
 
