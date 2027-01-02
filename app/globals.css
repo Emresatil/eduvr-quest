@@ -64,12 +64,74 @@ body {
   }
 }
 
+@keyframes haloSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes chestBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-6px) scale(1.03);
+  }
+  65% {
+    transform: translateY(-2px) scale(0.99);
+  }
+}
+
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .animate-float-slow {
   animation: floatSlow 6s ease-in-out infinite;
 }
 
 .animate-orbit-slow {
   animation: orbitSpin 28s linear infinite;
+}
+
+.animate-halo-spin {
+  animation: haloSpin 6s linear infinite;
+}
+
+.animate-chest-bounce {
+  animation: chestBounce 2.6s ease-in-out infinite;
+}
+
+.group:hover .animate-sheen-hover {
+  animation: shimmerSweep 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-orbit-slow,
+  .animate-halo-spin,
+  .animate-chest-bounce,
+  .group:hover .animate-sheen-hover {
+    animation: none !important;
+  }
 }
 
 @media print {
